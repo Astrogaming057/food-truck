@@ -17,7 +17,12 @@ router.get('/', async (request, response) => {
 router.get('/:id', async (request, response) => {
     const menu = await getMenu()
     const { id } = request.params
-    // TODO: finish
+    const menuItem = await menu.findOne({ _id: new ObjectId(id) })
+    if (!menuItem) {
+        response.status(404).send({ error: 'Menu item not found' })
+    } else {
+        response.send(menuItem)
+    }
 })
 
 // POST /api/v1/menu
@@ -25,7 +30,9 @@ router.get('/:id', async (request, response) => {
 router.post('/', async (request, response) => {
     const { name, description, price, image } = request.body
     const menu = await getMenu()
-    // TODO: finish
+    const newMenuItem = { id: recipes.length + 1, name, description, price, image }
+    menu.push(newMenuItem)
+    response.status(201).send(newMenuItem)
 })
 
 module.exports = router

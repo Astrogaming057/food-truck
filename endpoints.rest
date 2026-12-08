@@ -1,0 +1,10 @@
+### add menu item
+POST /api/v1/menu
+Content-Type: application/json
+
+{
+    "name": "Loaded Nachos",
+    "description": "A hearty plate or sheet pan of tortilla chips piled high with melted cheese, savory proteins, beans, and fresh or creamy toppings.",
+    "price": 8.99,
+    "image": "https://hips.hearstapps.com/hmg-prod/images/loaded-nachos-1590072354.jpg?crop=1.00xw:1.00xh;0,0"
+}
