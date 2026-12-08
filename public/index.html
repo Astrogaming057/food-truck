@@ -1,25 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Food Truck</title>
-    <link rel="stylesheet" href="site.css">
-    <script src="home.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Truck</title>
+  <link rel="stylesheet" href="/site.css">
+  <script src="/home.js" defer></script>
 </head>
 <body>
-        <h1>Smackin BBQ</h1>
-        <table>
-            <thead>
-                <tr>
-                    <th>Menu Item</th>
-                    <th>Image</th>
-                    <th>Description</th>
-                    <th>Price</th>
-                </tr>
-            </thead>
-            <tbody id="menu-items">
-            </tbody>
-        </table>
+
+  <header>
+    <h1>Smackin BBQ</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/admin">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <h2>Menu</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Menu Item</th>
+          <th>Description</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody id="menu-items">
+
+      </tbody>
+    </table>
+
+    <h2>Upcoming Events</h2>
+    <ul id="events-list"></ul>
+    
+  </main>
 </body>
 </html>
