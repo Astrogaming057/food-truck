@@ -1,5 +1,15 @@
+@baseUrl = http://localhost:3001
+@menuId = replace-with-a-menu-item-id
+@eventId = replace-with-an-event-id
+
+### get all menu items
+GET {{baseUrl}}/api/v1/menu
+
+### get one menu item
+GET {{baseUrl}}/api/v1/menu/{{menuId}}
+
 ### add menu item
-POST /api/v1/menu
+POST {{baseUrl}}/api/v1/menu
 Content-Type: application/json
 
 {
@@ -7,4 +17,21 @@ Content-Type: application/json
     "description": "A hearty plate or sheet pan of tortilla chips piled high with melted cheese, savory proteins, beans, and fresh or creamy toppings.",
     "price": 8.99,
     "image": "https://hips.hearstapps.com/hmg-prod/images/loaded-nachos-1590072354.jpg?crop=1.00xw:1.00xh;0,0"
+}
+
+### get all events
+GET {{baseUrl}}/api/v1/events
+
+### get one event
+GET {{baseUrl}}/api/v1/events/{{eventId}}
+
+### add event
+POST {{baseUrl}}/api/v1/events
+Content-Type: application/json
+
+{
+    "name": "Downtown Lunch Stop",
+    "location": "main Street",
+    "date": "2026-12-08",
+    "time": "12:00 PM"
 }
