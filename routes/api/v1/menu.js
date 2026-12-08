@@ -1,3 +1,4 @@
+const path = require('path')
 const router = require('express').Router()
 const { fetchdb, ObjectId } = require('../../../dbconnect')
 
@@ -8,7 +9,7 @@ const getMenu = async () => {
 }
 
 // GET /api/v1/menu
-router.get('/', async (request, response) => {
+router.get('/', async (_, response) => {
     // finished
     try {
         const menu = await getMenu()

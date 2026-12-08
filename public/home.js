@@ -1,28 +1,34 @@
-
-
 (async () => {
-    const h2 = document.querySelector('h2');
-    const table = document.createElement('table');
-    
-    const response = await fetch('/api/v1/menu');
-    const menuItems = await response.json();
+    try {
+        const tbody = document.getElementById('menu-items');
+        
+        const response = await fetch(`/api/v1/menu`);
+        const menuItems = await response.json();
 
-    menuItems.forEach((item) => {
+        menuItems.forEach((item) => {
         const tr = document.createElement('tr');
         const td1 = document.createElement('td');
         const td2 = document.createElement('td');
         const td3 = document.createElement('td');
+        const td4 = document.createElement('td');
 
         td1.textContent = item.name;
-        td2.textContent = item.description;
-        td3.textContent = `$${item.price.toFixed(2)}`;
+        td2.innerHTML = `<img src="${item.image}" alt="${item.name}" style="width: 100px; height: auto;">`;
+        td3.textContent = item.description;
+        td4.textContent = `$${item.price.toFixed(2)}`;
 
         tr.appendChild(td1);
         tr.appendChild(td2);
         tr.appendChild(td3);
-        table.appendChild(tr);
+        tr.appendChild(td4);
+        tbody.appendChild(tr);
+        
     });
+}
+catch (error) {
+    console.error('Error fetching menu items:', error);
+    h2.textContent = 'Failed to load menu items.'; }
 
 })();
 
-console.log('home laoded meow')
+console.log('home loaded meow')

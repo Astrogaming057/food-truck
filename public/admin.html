@@ -4,23 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin - Food Truck</title>
-    <link rel="stylesheet" href="/site.css">
-    <script src="/admin.js" defer></script>
+    <link rel="stylesheet" href="site.css">
+    <script src="admin.js" defer></script>
 </head>
 <body>
     <h1>Enter Menu Items</h1>
     <h2></h2>
     <form id="menuForm">
-        <label for="name">Name:</label>
+        <label for="name">Name:</label><br><br>
         <input type="text" id="name" name="name" required><br><br>
 
-        <label for="description">Description:</label>
-        <input type="text" id="description" name="description" required><br><br>
+        <label for="description">Description:</label><br><br>
+        <textarea id="description" name="description" required></textarea><br><br>
 
-        <label for="price">Price:</label>
+        <label for="price">Price:</label><br><br>
         <input type="number" id="price" name="price" step="0.01" required><br><br>
 
-        <label for="image">Image URL:</label>
+        <label for="image">Image URL:</label><br><br>
         <input type="url" id="image" name="image"><br><br>
 
         <button id="submit">Add Menu Item</button>
