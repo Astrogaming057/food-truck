@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:3001
-@menuId = replace-with-a-menu-item-id
+@menuId = 6b177f5d7df40b3525f1e13d
 @eventId = replace-with-an-event-id
 
 ### get all menu items
