@@ -8,8 +8,16 @@
     <script src="admin.js" defer></script>
 </head>
 <body>
-    <h1>Enter Menu Items</h1>
-    <h2></h2>
+    <h1>Smackin BBQ</h1>
+    <nav>
+        <a href="/">Home</a>
+      <a href="/admin">Admin</a>
+    </nav>
+
+    <main class="admin-grid">
+    <section class="admin-card">
+
+        <h2>Add Menu Item</h2>
     <form id="menuForm">
         <label for="name">Name:</label><br><br>
         <input type="text" id="name" name="name" required><br><br>
@@ -25,6 +33,28 @@
 
         <button id="submit">Add Menu Item</button>
     </form>
+    </section>
+
+
+    <section class="admin-card">
+        <h2>Add Events</h2>
+    <form id="eventForm">
+        <label for="eventName">Event Name:</label><br><br>
+        <input type="text" id="eventName" name="name" required><br><br>
+
+        <label for="eventLocation">Location:</label><br><br>
+        <input type="text" id="eventLocation" name="location" required><br><br>
+
+        <label for="eventDate">Date:</label><br><br>
+        <input type="text" id="eventDate" name="date" required><br><br>
+
+        <label for="eventTime">Time:</label><br><br>
+        <input type="text" id="eventTime" name="time" required><br><br>
+
+        <button id="Submit" type="submit">Add Event</button>
+    </form>
+    </section>
+  <p id="eventStatus"></p>
 </body>
 
 </html>

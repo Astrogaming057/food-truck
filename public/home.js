@@ -26,9 +26,53 @@
     });
 }
 catch (error) {
+
     console.error('Error fetching menu items:', error);
     h2.textContent = 'Failed to load menu items.'; }
 
 })();
+
+
+async function UpcomingEvents() {
+
+    const upcomingEventsContainer = document.getElementById('events-list')
+    if (!upcomingEventsContainer) return
+
+  try {
+
+    const response = await fetch('/api/v1/events')
+    const events = await response.json()
+
+    if (!response.ok) {
+
+      upcomingEventsContainer.innerHTML = '<li>Yeah, no events could be loaded....</li>'
+
+      return
+    }
+
+    if (!events.length) {
+      upcomingEventsContainer.innerHTML = '<li>No events scheduled. Find something else to do!</li>'
+
+      return
+    }
+
+    upcomingEventsContainer.innerHTML = ''
+    events.forEach((truckEvent) => {
+
+      const eventItem = document.createElement('li')
+      const eventLink = document.createElement('a')
+      eventLink.href = `/event/${truckEvent._id}`
+      eventLink.textContent = `${truckEvent.name} — ${truckEvent.date} (${truckEvent.time})`
+      eventItem.appendChild(eventLink)
+      upcomingEventsContainer.appendChild(eventItem)
+
+    })
+  } catch (fetchError) {
+    console.error('Failed to fetch upcoming events:', fetchError)
+    upcomingEventsContainer.innerHTML = '<li>Yeah, no events could be loaded????</li>'
+  }
+}
+
+UpcomingEvents()
 
 console.log('home loaded meow')

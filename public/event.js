@@ -7,27 +7,27 @@ const eventDetails = document.getElementById('event-details');
 
 async function loadEvent() {
 
-  if (!eventId) {
-    eventDetails.textContent = 'Did not find ID in URL, unlucko?';
-    return;
+      if (!eventId) {
+        eventDetails.textContent = 'Did not find ID in URL, unlucko?';
+        return;
 
-  }
+      }
 
-  const response = await fetch(`/api/v1/events/${eventId}`);
-  const event = await response.json();
+    const response = await fetch(`/api/v1/events/${eventId}`);
+    const event = await response.json();
 
-  if (!response.ok) {
+      if (!response.ok) {
 
-    eventDetails.textContent = event.error || 'Event was not found, event? Who What?';
-    return;
-  }
+        eventDetails.textContent = event.error || 'Event was not found, event? Who What?';
+        return;
+      }
 
   eventDetails.innerHTML = `
-    <h2>${event.name}</h2>
-    <p><strong>Location:</strong> ${event.location}</p>
-    <p><strong>Date:</strong> ${event.date}</p>
-    <p><strong>Time:</strong> ${event.time}</p>
-  `;
+        <h2>${event.name}</h2>
+        <p><strong>Location:</strong> ${event.location}</p>
+        <p><strong>Date:</strong> ${event.date}</p>
+        <p><strong>Time:</strong> ${event.time}</p>
+      `;
 }
 
 loadEvent();
